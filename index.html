@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>JAKensyu Indonesia | Komunitas Trader & Investor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+        
+        /* Expert Animations */
+        @keyframes shimmer {
+            0% { background-position: -500px 0; }
+            100% { background-position: 500px 0; }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(251,191,36,0.4), transparent);
+            background-size: 300px 100%;
+            animation: shimmer 2s infinite;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0a0c10;
+            color: #e5e7eb;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Cool Fonts */
+        .logo, .hero h1, .section-title {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo, .hero h1 {
+            font-weight: 800;
+        }
+
+        .stat-number, .price, .btn-primary, .btn-outline {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #fbbf24, transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 12, 16, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #1f2937;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #fbbf24;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #fbbf24;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-outline,
+        .btn-primary {
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-outline {
+            border: 1px solid #fbbf24;
+            background: transparent;
+            color: #fbbf24;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0a0c10;
+        }
+
+        .btn-primary:hover,
+        .btn-outline:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 0 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .badge {
+            background: #1f2937;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: #fbbf24;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.2s;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff, #fbbf24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.4s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #9ca3af;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.6s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animated Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .stat-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+
+        /* SVG Animated Pie Chart for Asset Allocation */
+        .asset-pie {
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+        }
+
+        .pie-chart {
+            width: 160px;
+            height: 160px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .pie-slice {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);
+            animation: pieFill 2s ease-out forwards;
+        }
+
+        .pie-forex {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            transform: rotate(0deg);
+        }
+
+        .pie-crypto {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transform: rotate(90deg);
+            animation-delay: 0.3s;
+        }
+
+        .pie-saham {
+            background: linear-gradient(135deg, #10b981, #059669);
+            transform: rotate(180deg);
+            animation-delay: 0.6s;
+        }
+
+        @keyframes pieFill {
+            from {
+                transform: rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: rotate(var(--slice)) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Section Umum */
+        section {
+            padding: 100px 0;
+            border-bottom: 1px solid #1f2937;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        section.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 48px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Cards Grid with Stagger */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .card {
+            background: #111827;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid #1f2937;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card.animate:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .card.animate:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .card.animate:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+
+        .card.animate:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+
+        .card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #fbbf24;
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: iconBounce 1s ease forwards 0.5s;
+        }
+
+        @keyframes iconBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-180deg);
+            }
+
+            70% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Other styles unchanged for brevity, but with hover improvements */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: #111827;
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid #1f2937;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Challenge cards similar enhancements */
+        .challenge-slider {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: linear-gradient(90deg, rgba(251,191,36,0.1) 0%, transparent 50%, rgba(251,191,36,0.1) 100%);
+        }
+        
+        .challenge-card.featured {
+            animation: none;
+        }
+
+        .challenge-slider-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .challenge-card {
+            background: #111827;
+            border-radius: 32px;
+            padding: 32px;
+            min-width: 300px;
+            flex-shrink: 0;
+            text-align: center;
+            border: 2px solid #374151;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            margin: 0 16px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            opacity: 0;
+            border-radius: 32px;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .challenge-card:hover::before, .challenge-card.active::before {
+            opacity: 0.15;
+        }
+
+        .challenge-card.featured {
+            border: 2px solid #fbbf24;
+            background: #1a1f2e;
+            animation: pulseGold 2s infinite;
+        }
+
+        @keyframes pulseGold {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(251, 191, 36, 0.6);
+            }
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 20px 0;
+            color: #fbbf24;
+            opacity: 0;
+            animation: countUp 1.5s ease forwards;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Navbar -->
+        <div class="navbar">
+        <div class="logo">JAKensyu</div>
+            <div class="nav-links">
+                <a href="#hero">Beranda</a>
+                <a href="#features">Fitur</a>
+                <a href="#programs">Program</a>
+                <a href="#testimonials">Testimoni</a>
+                <a href="#faq">FAQ</a>
+                <button class="btn-outline">Gabung Sekarang</button>
+            </div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero" id="hero">
+            <div class="badge">🇮🇩 Komunitas Trader & Investor Indonesia</div>
+            <h1>Belajar Trading.<br>Bangun Komunitas. Raih Profit Konsisten.</h1>
+            <p>Bergabung dengan ribuan trader dari seluruh Indonesia. Belajar bersama mentor berpengalaman, sharing
+                strategi, dan tumbuh bersama dalam komunitas yang suportif.</p>
+            <button class="btn-primary">Mulai Perjalananmu →</button>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="5000">0+</div>
+                    <div>Anggota Aktif</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15">0M+</div>
+                    <div>Profit Bersama</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0+</div>
+                    <div>Mentor Profesional</div>
+                </div>
+            </div>
+
+            <!-- Animated Asset Allocation Pie Chart -->
+            <svg class="asset-pie" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#1f2937" stroke-width="10" />
+                <div class="pie-chart">
+                    <div class="pie-slice pie-forex" style="--slice: 90deg;"></div>
+                    <div class="pie-slice pie-crypto" style="--slice: 135deg;"></div>
+                    <div class="pie-slice pie-saham" style="--slice: 135deg;"></div>
+                </div>
+                <text x="100" y="105" text-anchor="middle" fill="#9ca3af" font-size="12" font-weight="500">Asset
+                    Allocation</text>
+                <text x="100" y="125" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="600">40%
+                    Forex</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Value Props -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">Belajar. Berbagi. Berkembang.</div>
+            <div class="section-subtitle">Kami menyediakan ekosistem lengkap untuk trader dari berbagai latar belakang
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Edukasi Terstruktur</h3>
+                    <p>Dari fundamental hingga teknikal, semua level dibimbing mentor profesional.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Komunitas Aktif</h3>
+                    <p>Group diskusi 24/7, daily sharing session, dan sinyal trading dari anggota.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Challenge & Reward</h3>
+                    <p>Ikuti kompetisi trading rutin dengan total hadiah jutaan rupiah.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Mentorship 1-on-1</h3>
+                    <p>Sesi privat dengan mentor untuk evaluasi strategi dan risk management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program / Challenge -->
+    <section id="programs">
+        <div class="container">
+            <div class="section-title">Program Komunitas</div>
+            <div class="section-subtitle">Pilih jalur yang sesuai dengan tujuan tradingmu</div>
+
+            <div class="challenge-slider">
+                <div class="challenge-slider-track" id="sliderTrack">
+                    <div class="challenge-card">
+                        <h3>Trader Pemula</h3>
+                        <div class="price" data-target="0">Rp 0</div>
+                        <p>Akses grup diskusi + webinar mingguan</p>
+                        <button class="btn-outline" style="margin-top: 20px;">Gabung</button>
+                    </div>
+                    <div class="challenge-card featured">
+                        <h3>Trader Aktif</h3>
+                        <div class="price" data-target="299000">Rp 299k/bulan</div>
+                        <p>Sinyal premium, kelas rutin, challenge bulanan</p>
+                        <button class="btn-primary" style="margin-top: 20px;">Pilih Program</button>
+                    </div>
+                    <div class="challenge-card">
+                        <h3>Mentorship</h3>
+                        <div class="price">Konsultasi</div>
+                        <p>Sesi 1-on-1 dengan mentor senior + review portfolio</p>
+                        <button class="btn-outline" style="margin-top: 20px;">Daftar</button>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title">Cerita dari Komunitas</div>
+            <div class="section-subtitle">Mereka sudah merasakan manfaat bergabung dengan TradingVerse</div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Bergabung 6 bulan, awalnya saya selalu loss. Sekarang konsisten
+                        profit dan punya teman diskusi yang saling support. Terima kasih TradingVerse!"</div>
+                    <div class="testimonial-name">— Andi S., Trader Forex (Jakarta)</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Komunitasnya sangat aktif, mentor sangat sabar. Saya belajar risk
+                        management yang benar dan akhirnya mendapatkan payout pertama dari prop firm."</div>
+                    <div class="testimonial-name">— Dewi P., Trader Crypto (Surabaya)</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Bukan cuma profit, tapi saya dapat banyak relasi dan teman baru.
+                        Acara offline-nya seru banget, networking dengan trader profesional."</div>
+                    <div class="testimonial-name">— Rizky F., Investor Saham (Bandung)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta"
+        style="background: linear-gradient(135deg, #111827, #0a0c10); border-radius: 32px; margin: 60px auto; max-width: 1000px; border: none;">
+        <div class="container" style="text-align: center; padding: 60px 24px;">
+            <h2 style="font-size: 2rem; margin-bottom: 16px;">Siap berkembang bersama komunitas?</h2>
+            <p style="color: #9ca3af; margin-bottom: 32px;">Ribuan trader sudah bergabung. Giliranmu sekarang.</p>
+            <button class="btn-primary" style="font-size: 1.1rem; padding: 14px 36px;">Daftar Sekarang Gratis →</button>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">Pertanyaan Umum</div>
+            <div style="display: grid; gap: 24px; max-width: 800px; margin: 0 auto;">
+                <div class="card">
+                    <h3>Apakah ini untuk pemula?</h3>
+                    <p>Sangat cocok! Kami punya kelas dasar dan mentor yang membimbing dari nol.</p>
+                </div>
+                <div class="card">
+                    <h3>Apakah ada jaminan profit?</h3>
+                    <p>Trading mengandung risiko. Komunitas kami fokus pada edukasi dan manajemen risiko, bukan jaminan
+                        profit instan.</p>
+                </div>
+                <div class="card">
+                    <h3>Bagaimana cara bergabung?</h3>
+                    <p>Klik tombol "Daftar Sekarang", isi data singkat, dan kamu langsung bisa akses grup komunitas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+© 2025 JAKensyu Indonesia — Komunitas Trader & Investor
+                Strategi</p>
+            <p style="margin-top: 12px;">Trading mengandung risiko tinggi. Pastikan Anda memahami risiko sebelum
+                memulai. Komunitas ini bersifat edukasi dan bukan merupakan saran keuangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 6 + 2) + 'px';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+
+                    // Animate stats numbers
+                    if (entry.target.querySelector('.stat-number')) {
+                        const numbers = entry.target.querySelectorAll('.stat-number');
+                        numbers.forEach(num => animateNumber(num));
+                    }
+                }
+            });
+        }, observerOptions);
+
+        function animateNumber(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target.toLocaleString() + (el.dataset.target.includes('M') ? 'M+' : el.dataset.target.includes('k') ? 'k+' : '+');
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString() + '+';
+                }
+            }, 30);
+        }
+
+        // Natural slider - hover pause + smooth highlight
+        let currentSlide = 0;
+        const track = document.getElementById('sliderTrack');
+        const cards = track.children;
+        const totalSlides = cards.length;
+        let autoSlideInterval;
+
+        function updateSlide() {
+            track.style.transform = `translateX(-${currentSlide * 332}px)`;
+            // Highlight current
+            Array.from(cards).forEach((card, index) => {
+                card.style.transform = index === currentSlide ? 'scale(1.08) translateZ(0)' : 'scale(1)';
+                card.style.zIndex = index === currentSlide ? '5' : '1';
+                card.style.boxShadow = index === currentSlide ? '0 25px 50px rgba(251,191,36,0.4)' : '0 10px 20px rgba(0,0,0,0.3)';
+            });
+        }
+
+        // Auto natural slide every 4s
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateSlide();
+            }, 4000);
+        }
+
+        // Pause on hover
+        const slider = document.querySelector('.challenge-slider');
+        slider.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+        slider.addEventListener('mouseleave', startAutoSlide);
+
+        // Click to select slide
+        Array.from(cards).forEach((card, index) => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                currentSlide = index;
+                updateSlide();
+                clearInterval(autoSlideInterval);
+                setTimeout(startAutoSlide, 3000); // Resume after 3s
+            });
+        });
+
+        startAutoSlide();
+        updateSlide();
+
+        // Observe sections and cards
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+
+            document.querySelectorAll('section, .hero .stats, .card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Hero initial stagger already in CSS
+        });
+    </script>
+
+</body>
+
+</html>
